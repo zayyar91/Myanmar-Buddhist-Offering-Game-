@@ -12,6 +12,7 @@ const DEMO_MODE = String(process.env.DEMO_MODE || "false").toLowerCase() === "tr
 const players = new Map();
 let liveConnection = null;
 let connecting = false;
+let roomId = null;
 let lastError = null;
 let retryTimer = null;
 
@@ -22,6 +23,7 @@ app.get("/health", (_req, res) => res.json({
   demoMode: DEMO_MODE,
   connected: Boolean(liveConnection?.isConnected),
   connecting,
+  roomId,
   players: players.size,
   lastError
 }));
@@ -34,7 +36,7 @@ function addGift(data = {}) {
   const user = data.user || {};
   const uniqueId = user.uniqueId || user.unique_id || user.nickname || "TikTok user";
   const gift = data.extendedGiftInfo || data.giftDetails || data.gift || {};
-  const diamonds = Number(gift.diamondCount || gift.diamond_count || gift.diamond_count || 1);
+  const diamonds = Number(gift.diamondCount || gift.diamond_count || 1);
   const repeat = Math.max(1, Number(data.repeatCount || data.repeat_count || 1));
   const giftType = Number(data.giftType ?? data.gift_type ?? 0);
   if (giftType === 1 && data.repeatEnd === false) return;
@@ -68,7 +70,10 @@ async function connectTikTok() {
       lastError = String(err?.message || err);
       console.error("TikTok event error:", lastError);
     });
-    await liveConnection.connect();
+
+    roomId = await liveConnection.fetchRoomId();
+    console.log("Resolved TikTok LIVE room ID:", roomId);
+    await liveConnection.connect(roomId);
     lastError = null;
     console.log("Connected to TikTok LIVE:", USERNAME);
   } catch (err) {
