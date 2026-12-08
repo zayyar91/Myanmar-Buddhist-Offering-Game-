@@ -19,6 +19,7 @@ let connected = false;
 let connecting = false;
 let roomId = null;
 let lastError = null;
+let liveStatus = null;
 let retryTimer = null;
 
 app.use(express.static("public"));
@@ -31,8 +32,23 @@ app.get("/health", (_req, res) => res.json({
   connecting,
   roomId,
   players: players.size,
-  lastError
+  lastError,
+  liveStatus
 }));
+
+app.get("/debug/live", async (_req, res) => {
+  if (!TIKLIVE_API_KEY) return res.status(400).json({ ok: false, error: "Missing TIKLIVE_API_KEY" });
+  try {
+    const response = await fetch(`https://api.tiklive.eu/v1/live/${encodeURIComponent(USERNAME)}`, {
+      headers: { "X-API-Key": TIKLIVE_API_KEY }
+    });
+    const body = await response.json();
+    liveStatus = body;
+    res.status(response.status).json(body);
+  } catch (err) {
+    res.status(502).json({ ok: false, error: String(err?.message || err) });
+  }
+});
 
 function sendBoard() {
   io.emit("board", [...players.values()].sort((a, b) => b.points - a.points));
@@ -70,6 +86,11 @@ async function connectTikTok() {
       console.log("TikLive API key accepted; session ready:", data?.plan || "plan unknown");
       lastError = null;
     });
+    liveConnection.on("live", data => {
+      liveStatus = data;
+      console.log("TikTok LIVE status:", JSON.stringify(data));
+      io.emit("status", { username: USERNAME, connected, roomId, live: data?.isLive, error: lastError });
+    });
     liveConnection.on("connected", data => {
       connected = true;
       roomId = data?.roomId || roomId;
@@ -85,7 +106,7 @@ async function connectTikTok() {
     liveConnection.on("gift", addGift);
     liveConnection.on("error", err => {
       lastError = String(err?.message || err);
-      console.error("TikLive connection error:", lastError);
+      console.error("TikLive connection error:", JSON.stringify(err, Object.getOwnPropertyNames(err || {})));
       io.emit("status", { username: USERNAME, connected, roomId, error: lastError });
     });
     liveConnection.on("end", data => {
@@ -98,7 +119,7 @@ async function connectTikTok() {
   } catch (err) {
     connected = false;
     lastError = String(err?.message || err);
-    console.error("TikLive connection failed:", lastError);
+    console.error("TikLive connection failed:", JSON.stringify(err, Object.getOwnPropertyNames(err || {})));
     scheduleReconnect();
   } finally {
     connecting = false;
