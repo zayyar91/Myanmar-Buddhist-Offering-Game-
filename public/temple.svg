@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1067" width="600" height="1067">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#100d29"/><stop offset=".48" stop-color="#4a1a21"/><stop offset="1" stop-color="#170a08"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2a4"/><stop offset=".25" stop-color="#f8bd43"/><stop offset=".55" stop-color="#a95b13"/><stop offset=".8" stop-color="#ffe18a"/><stop offset="1" stop-color="#7c310b"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fff8c7"/><stop offset=".42" stop-color="#ffd45c"/><stop offset="1" stop-color="#ffb51d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#9b2116"/><stop offset="1" stop-color="#310b0a"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="600" height="1067" fill="url(#sky)"/>
+<circle cx="300" cy="360" r="245" fill="url(#halo)" opacity=".8"/>
+<path d="M0 680 Q300 590 600 680V1067H0Z" fill="url(#floor)"/>
+<!-- ornate temple roof tiers -->
+<g stroke="#7e390d" stroke-width="7" stroke-linejoin="round" fill="url(#gold)">
+ <path d="M55 460 Q300 370 545 460 L510 435 Q300 330 90 435Z"/>
+ <path d="M90 370 Q300 290 510 370 L475 346 Q300 260 125 346Z"/>
+ <path d="M125 285 Q300 220 475 285 L445 260 Q300 190 155 260Z"/>
+ <path d="M165 210 Q300 155 435 210 L410 185 Q300 130 190 185Z"/>
+ <path d="M210 150 Q300 105 390 150 L370 126 Q300 82 230 126Z"/>
+</g>
+<g fill="url(#gold)" stroke="#8c430d" stroke-width="4">
+ <path d="M270 150 L300 8 L330 150Z"/><path d="M286 95 L300 0 L314 95Z"/>
+ <path d="M70 465 L85 300 L100 465Z"/><path d="M500 465 L515 300 L530 465Z"/>
+ <path d="M120 372 L132 225 L146 372Z"/><path d="M454 372 L468 225 L480 372Z"/>
+ <path d="M185 290 L195 165 L210 290Z"/><path d="M390 290 L405 165 L415 290Z"/>
+</g>
+<g fill="none" stroke="#ffe9a0" stroke-width="5" opacity=".9">
+ <path d="M65 450 Q300 360 535 450"/><path d="M100 360 Q300 280 500 360"/><path d="M135 275 Q300 210 465 275"/><path d="M175 202 Q300 150 425 202"/>
+ <path d="M110 470V610 M490 470V610 M160 390V610 M440 390V610" />
+</g>
+<!-- columns -->
+<g fill="url(#gold)" stroke="#8d430d" stroke-width="4"><rect x="76" y="450" width="28" height="260" rx="8"/><rect x="496" y="450" width="28" height="260" rx="8"/><rect x="150" y="370" width="22" height="320" rx="7"/><rect x="428" y="370" width="22" height="320" rx="7"/></g>
+<!-- Buddha halo -->
+<circle cx="300" cy="475" r="155" fill="none" stroke="#ffe18a" stroke-width="9"/><circle cx="300" cy="475" r="137" fill="none" stroke="#ffbf37" stroke-width="4" stroke-dasharray="5 9"/>
+<!-- Buddha seated -->
+<g>
+ <path d="M220 550 Q220 470 250 440 Q270 420 300 420 Q330 420 350 440 Q380 470 380 550 L410 620 Q300 690 190 620Z" fill="#f1d8b2" stroke="#a96b35" stroke-width="5"/>
+ <ellipse cx="300" cy="410" rx="68" ry="82" fill="#f0d6b3" stroke="#9e6739" stroke-width="5"/>
+ <path d="M238 390 Q242 315 300 305 Q358 315 362 390 Q330 360 300 360 Q270 360 238 390Z" fill="#3b2418"/>
+ <path d="M270 332 Q300 290 330 332" fill="none" stroke="#b57a38" stroke-width="8"/>
+ <path d="M275 410 Q286 416 297 410 M305 410 Q316 416 327 410" stroke="#5c3523" stroke-width="4" fill="none"/>
+ <path d="M288 445 Q300 452 312 445" stroke="#8e4c36" stroke-width="4" fill="none"/>
+ <path d="M235 495 Q300 540 365 495 L390 625 Q300 665 210 625Z" fill="url(#gold)" stroke="#b77822" stroke-width="5"/>
+ <path d="M300 530 Q280 575 300 610 Q320 575 300 530Z" fill="#fff0ad" stroke="#c18b37" stroke-width="3"/>
+ <path d="M210 620 Q300 585 390 620 Q420 655 390 680 Q300 710 210 680 Q180 655 210 620Z" fill="#f1d8b2" stroke="#9e6739" stroke-width="5"/>
+ <path d="M220 650 Q300 675 380 650" stroke="#9e6739" stroke-width="5" fill="none"/>
+</g>
+<!-- lotus and lamps -->
+<g fill="#ffb4c7" stroke="#ffe5a0" stroke-width="2">
+ <path d="M70 740 Q40 690 75 680 Q100 695 70 740 Q100 665 115 700 Q110 725 70 740 Q135 690 135 720 Q115 745 70 740Z"/>
+ <path d="M530 740 Q500 690 535 680 Q560 695 530 740 Q560 665 575 700 Q570 725 530 740 Q595 690 595 720 Q575 745 530 740Z"/>
+</g>
+<g fill="#ffd96c"><circle cx="75" cy="780" r="8"/><circle cx="525" cy="780" r="8"/><circle cx="145" cy="800" r="6"/><circle cx="455" cy="800" r="6"/></g>
+<!-- praying devotees from behind -->
+<g stroke="#24100d" stroke-width="4" stroke-linejoin="round">
+ <g transform="translate(95 0)"><path d="M-30 930 Q0 890 30 930 L42 1010 Q0 1030 -42 1010Z" fill="#eee0c9"/><circle cy="880" r="30" fill="#352017"/><path d="M-25 900 Q0 875 25 900 L18 930 Q0 945 -18 930Z" fill="#e7b88e"/><path d="M-18 940 L-30 870 M18 940 L30 870" stroke="#e7b88e" stroke-width="12"/><path d="M-42 1010 Q0 1030 42 1010 L70 1050 L-70 1050Z" fill="#242b58"/></g>
+ <g transform="translate(235 20)"><path d="M-34 925 Q0 890 34 925 L48 1005 Q0 1030 -48 1005Z" fill="#f2d8e2"/><circle cy="880" r="31" fill="#28150f"/><path d="M-25 900 Q0 875 25 900 L18 930 Q0 945 -18 930Z" fill="#dba47e"/><path d="M-17 940 L-28 865 M17 940 L28 865" stroke="#dba47e" stroke-width="12"/><path d="M-48 1005 Q0 1030 48 1005 L75 1050 L-75 1050Z" fill="#7b2350"/></g>
+ <g transform="translate(375 20)"><path d="M-34 925 Q0 890 34 925 L48 1005 Q0 1030 -48 1005Z" fill="#f2d8e2"/><circle cy="880" r="31" fill="#28150f"/><path d="M-25 900 Q0 875 25 900 L18 930 Q0 945 -18 930Z" fill="#dba47e"/><path d="M-17 940 L-28 865 M17 940 L28 865" stroke="#dba47e" stroke-width="12"/><path d="M-48 1005 Q0 1030 48 1005 L75 1050 L-75 1050Z" fill="#7b2350"/></g>
+ <g transform="translate(510 0)"><path d="M-30 930 Q0 890 30 930 L42 1010 Q0 1030 -42 1010Z" fill="#df8c29"/><circle cy="880" r="30" fill="#8b572e"/><path d="M-18 940 L-30 870 M18 940 L30 870" stroke="#dca778" stroke-width="12"/><path d="M-42 1010 Q0 1030 42 1010 L70 1050 L-70 1050Z" fill="#d97816"/></g>
+</g>
+<path d="M0 1045 Q300 1015 600 1045" stroke="#f5cf74" stroke-width="8" fill="none"/>
+</svg>
