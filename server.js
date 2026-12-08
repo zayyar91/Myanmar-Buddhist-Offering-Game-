@@ -1,16 +1,21 @@
 import express from "express";
 import http from "node:http";
 import { Server } from "socket.io";
-import { TikTokLiveConnection, WebcastEvent } from "tiktok-live-connector";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { TikLiveClient } = require("tiklive-live");
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 const PORT = process.env.PORT || 3000;
 const USERNAME = (process.env.TIKTOK_USERNAME || "zynttservice").replace(/^@/, "");
+const TIKLIVE_API_KEY = process.env.TIKLIVE_API_KEY || "";
 const DEMO_MODE = String(process.env.DEMO_MODE || "false").toLowerCase() === "true";
 const players = new Map();
 let liveConnection = null;
+let connected = false;
 let connecting = false;
 let roomId = null;
 let lastError = null;
@@ -21,7 +26,8 @@ app.get("/health", (_req, res) => res.json({
   ok: true,
   username: USERNAME,
   demoMode: DEMO_MODE,
-  connected: Boolean(liveConnection?.isConnected),
+  apiKeyConfigured: Boolean(TIKLIVE_API_KEY),
+  connected,
   connecting,
   roomId,
   players: players.size,
@@ -34,51 +40,65 @@ function sendBoard() {
 
 function addGift(data = {}) {
   const user = data.user || {};
-  const uniqueId = user.uniqueId || user.unique_id || user.nickname || "TikTok user";
-  const gift = data.extendedGiftInfo || data.giftDetails || data.gift || {};
-  const diamonds = Number(gift.diamondCount || gift.diamond_count || 1);
-  const repeat = Math.max(1, Number(data.repeatCount || data.repeat_count || 1));
-  const giftType = Number(data.giftType ?? data.gift_type ?? 0);
-  if (giftType === 1 && data.repeatEnd === false) return;
+  const uniqueId = user.uniqueId || user.nickname || "TikTok user";
+  const diamonds = Math.max(1, Number(data.diamondCount || 1));
+  const repeat = Math.max(1, Number(data.repeatCount || 1));
+  if (Number(data.giftType) === 1 && data.repeatEnd === false) return;
 
   const old = players.get(uniqueId) || { points: 0 };
   players.set(uniqueId, {
     uniqueId,
     nickname: user.nickname || uniqueId,
-    avatar: user.profilePictureUrl || user.profile_picture_url || user.profilePicture?.url?.[0] || old.avatar || "",
-    points: old.points + Math.max(1, diamonds) * repeat
+    avatar: user.avatar || old.avatar || "",
+    points: old.points + diamonds * repeat
   });
   sendBoard();
 }
 
 async function connectTikTok() {
-  if (DEMO_MODE || connecting || liveConnection?.isConnected) return;
+  if (DEMO_MODE || connecting || connected) return;
+  if (!TIKLIVE_API_KEY) {
+    lastError = "Missing TIKLIVE_API_KEY environment variable";
+    console.error(lastError);
+    return;
+  }
+
   connecting = true;
   try {
-    liveConnection = new TikTokLiveConnection(USERNAME, {
-      processInitialData: false,
-      fetchRoomInfoOnConnect: true,
-      enableExtendedGiftInfo: true
+    liveConnection = new TikLiveClient(USERNAME, { apiKey: TIKLIVE_API_KEY });
+    liveConnection.on("ready", data => {
+      console.log("TikLive API key accepted; session ready:", data?.plan || "plan unknown");
+      lastError = null;
     });
-    liveConnection.on(WebcastEvent.GIFT, addGift);
-    liveConnection.on("disconnected", () => {
-      connecting = false;
-      console.log("TikTok disconnected");
+    liveConnection.on("connected", data => {
+      connected = true;
+      roomId = data?.roomId || roomId;
+      lastError = null;
+      console.log("Connected to TikTok LIVE:", USERNAME, "room:", roomId);
+      io.emit("status", { username: USERNAME, connected, roomId, error: null });
+    });
+    liveConnection.on("disconnected", data => {
+      connected = false;
+      console.log("TikTok LIVE disconnected:", data?.reason || "unknown");
       scheduleReconnect();
     });
+    liveConnection.on("gift", addGift);
     liveConnection.on("error", err => {
       lastError = String(err?.message || err);
-      console.error("TikTok event error:", lastError);
+      console.error("TikLive connection error:", lastError);
+      io.emit("status", { username: USERNAME, connected, roomId, error: lastError });
+    });
+    liveConnection.on("end", data => {
+      connected = false;
+      lastError = String(data?.reason || "TikLive session ended");
+      scheduleReconnect();
     });
 
-    roomId = await liveConnection.fetchRoomId();
-    console.log("Resolved TikTok LIVE room ID:", roomId);
-    await liveConnection.connect(roomId);
-    lastError = null;
-    console.log("Connected to TikTok LIVE:", USERNAME);
+    await liveConnection.connect();
   } catch (err) {
+    connected = false;
     lastError = String(err?.message || err);
-    console.error("TikTok connection failed:", lastError);
+    console.error("TikLive connection failed:", lastError);
     scheduleReconnect();
   } finally {
     connecting = false;
@@ -89,6 +109,7 @@ function scheduleReconnect() {
   if (DEMO_MODE || retryTimer) return;
   retryTimer = setTimeout(() => {
     retryTimer = null;
+    liveConnection = null;
     connectTikTok();
   }, 30000);
 }
@@ -98,7 +119,8 @@ io.on("connection", socket => {
   socket.emit("status", {
     username: USERNAME,
     demoMode: DEMO_MODE,
-    connected: Boolean(liveConnection?.isConnected),
+    connected,
+    roomId,
     error: lastError
   });
 });
