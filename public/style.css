@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark}
-body{margin:0;min-height:100vh;background:#160b0a url("/temple.svg") center top/cover fixed no-repeat;color:#fff7df;font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:linear-gradient(180deg,#18080822,transparent 48%,#16070788);z-index:-1}
+body{margin:0;min-height:100vh;background:#160b0a url("https://media.canva.com/v2/image-resize/format:PNG/height:200/quality:100/uri:ifs%3A%2F%2FM%2F8a76742a-e850-49e3-8135-113cdfcbfc74/watermark:F/width:112?csig=AAAAAAAAAAAAAAAAAAAAAGB_fAaA9XUCfVeNXt9VCiPJtgl23yh7ihcj_Z1DvqWR&exp=1796757739&osig=AAAAAAAAAAAAAAAAAAAAAPz_EZoUkIzR8m1_hBq4zlGQYe0TeOIrjDi4UBPzdPIY&signer=media-rpc&token=AAIAAU0AJDhhNzY3NDJhLWU4NTAtNDllMy04MTM1LTExM2NkZmNiZmM3NAAAAAABolcbVfjjyQQtr-iRYG4u4u4keI_FsvZnIlmIocstnNZ-vcdFHQ&x-canva-quality=thumbnail") center top/100% auto fixed no-repeat;color:#fff7df;font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:linear-gradient(180deg,#18080822,transparent 48%,#16070788);z-index:-1}
 .wrap{width:min(100% - 18px,560px);min-height:100vh;margin:auto;padding:16px 0 26px;position:relative}
 header{text-align:center;padding:18px 10px 18px;background:linear-gradient(180deg,#3b100ce8,#5e2609cc 68%,transparent);border:1px solid #f5c76b66;border-bottom:0;border-radius:22px 22px 0 0;position:relative}
 header:before,header:after{content:"";position:absolute;top:0;bottom:-20px;width:13px;background:linear-gradient(90deg,#6c310b,#ffd978,#9c4d12);box-shadow:0 0 18px #ffca5b55}
