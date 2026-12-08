@@ -1,8 +1,8 @@
 {
   "name": "myanmar-buddhist-offering-game",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
-  "main": "server.js",
+  "type": "module",
   "scripts": {
     "start": "node server.js"
   },
@@ -12,6 +12,6 @@
   "dependencies": {
     "express": "^4.21.2",
     "socket.io": "^4.8.1",
-    "tiktok-live-connector": "^2.1.0"
+    "tiktok-live-connector": "2.5.0"
   }
 }
