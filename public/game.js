@@ -10,9 +10,10 @@ function render(players){
   const card=document.createElement("article");card.className="player";
   if(p.avatar){const img=document.createElement("img");img.className="avatar";img.src=p.avatar;img.alt="";img.onerror=()=>img.replaceWith(placeholder());card.appendChild(img);}
   else card.appendChild(placeholder());
+  const worship=document.createElement("div");worship.className="prayer-character";worship.textContent="🧎🏻‍♂️";
   const name=document.createElement("div");name.className="name";name.textContent=(i+1)+". @"+p.uniqueId;
   const points=document.createElement("div");points.className="points";points.textContent="⭐ "+Number(p.points).toLocaleString();
-  card.append(name,points);list.appendChild(card);
+  card.append(worship,name,points);list.appendChild(card);
  });
 }
 socket.on("connect",()=>statusText.textContent=demoPreview?"နမူနာ Avatar ပြသမှု (Gift အစစ်မဟုတ်ပါ)":"Game Server ချိတ်ဆက်ပြီးပါပြီ");
