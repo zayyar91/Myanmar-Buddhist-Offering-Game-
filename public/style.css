@@ -24,3 +24,6 @@ footer{text-align:center;color:#f3d6a0;font-size:11px;padding:13px 8px;text-shad
 @keyframes appear{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(min-width:520px){.players{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.wrap{width:calc(100% - 12px)}.players{gap:8px}.player{padding:10px 5px}.avatar{width:62px;height:62px}}
+
+.prayer-character{font-size:35px;line-height:1.1;margin:2px auto 0;filter:drop-shadow(0 3px 3px #160805);transform-origin:50% 85%;animation:pray 2.4s ease-in-out infinite}
+@keyframes pray{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
