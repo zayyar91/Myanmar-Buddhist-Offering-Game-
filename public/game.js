@@ -1,4 +1,5 @@
 const socket=io();
+const demoPreview=new URLSearchParams(location.search).get("demo")==="1";
 const list=document.getElementById("players"),count=document.getElementById("count"),statusText=document.getElementById("status");
 function placeholder(){const el=document.createElement("div");el.className="avatar placeholder";el.textContent="🎁";return el;}
 function render(players){
@@ -14,7 +15,7 @@ function render(players){
   card.append(name,points);list.appendChild(card);
  });
 }
-socket.on("connect",()=>statusText.textContent="Game Server ချိတ်ဆက်ပြီးပါပြီ");
+socket.on("connect",()=>statusText.textContent=demoPreview?"နမူနာ Avatar ပြသမှု (Gift အစစ်မဟုတ်ပါ)":"Game Server ချိတ်ဆက်ပြီးပါပြီ");
 socket.on("disconnect",()=>statusText.textContent="Server ချိတ်ဆက်မှု ပြတ်တောက်နေသည်");
 socket.on("status",s=>statusText.textContent=s.demoMode?"စမ်းသပ်မုဒ် ဖွင့်ထားသည်":"TikTok LIVE: @"+s.username+" (ချိတ်ဆက်မှု စစ်ဆေးနေသည်)");
-socket.on("board",render);
+socket.on("board",players=>{if(demoPreview){render([{uniqueId:"demo_gifter",nickname:"Demo Gift User",avatar:"",points:10}]);}else{render(players);}});
