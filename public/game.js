@@ -17,5 +17,5 @@ function render(players){
 }
 socket.on("connect",()=>statusText.textContent=demoPreview?"နမူနာ Avatar ပြသမှု (Gift အစစ်မဟုတ်ပါ)":"Game Server ချိတ်ဆက်ပြီးပါပြီ");
 socket.on("disconnect",()=>statusText.textContent="Server ချိတ်ဆက်မှု ပြတ်တောက်နေသည်");
-socket.on("status",s=>statusText.textContent=s.demoMode?"စမ်းသပ်မုဒ် ဖွင့်ထားသည်":"TikTok LIVE: @"+s.username+" (ချိတ်ဆက်မှု စစ်ဆေးနေသည်)");
-socket.on("board",players=>{if(demoPreview){render([{uniqueId:"demo_gifter",nickname:"Demo Gift User",avatar:"",points:10}]);}else{render(players);}});
+socket.on("status",s=>statusText.textContent=demoPreview?"နမူနာ Avatar ပြသမှု (Gift အစစ်မဟုတ်ပါ)":(s.demoMode?"စမ်းသပ်မုဒ် ဖွင့်ထားသည်":"TikTok LIVE: @"+s.username+" (ချိတ်ဆက်မှု စစ်ဆေးနေသည်)"));
+socket.on("board",players=>{render(demoPreview?[{uniqueId:"demo_gifter",nickname:"Demo Gift User",avatar:"",points:10}]:players);});
